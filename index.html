@@ -18,6 +18,7 @@
     <nav aria-label="Main navigation">
       <a href="#about">About</a>
       <a href="#work">Workshop Reflections</a>
+      <a href="#week3">Week 3</a>
       <a href="#contact">Portfolio Info</a>
     </nav>
   </header>
@@ -138,9 +139,10 @@
 </p>
         </article>
 
-        <article class="project-card">
+        <article class="project-card week3" id="week3">
           <span class="project-number">03 / WEEK 3</span>
-          <h3>Week 3: Web Scraping</h3>
+          <h3>Week 3: Web Scraping — BBC iPlayer</h3>
+          <h4>Original workshop reflection</h4>
 
 <p>
   For this task, I used the Web Scraper Chrome extension
@@ -174,6 +176,56 @@
     Download my CSV data ↗
   </a>
 </p>
+        
+          <div class="week3-evidence">
+            <figure><a href="week3-scraping.png"><img src="week3-scraping.png" alt="Original Week 3 web scraping results" loading="lazy"></a><figcaption>Original workshop screenshot (click to enlarge).</figcaption></figure>
+          </div>
+          <section class="week3-analysis" aria-labelledby="analysis-heading">
+            <p class="eyebrow">POST-WORKSHOP ANALYSIS · 6 DECEMBER 2026</p>
+            <h4 id="analysis-heading">Further data analysis</h4>
+            <p>Source: the original exported CSV, not a new scrape. Counting method: split the programme_title cell at blank-line boundaries, trim surrounding whitespace, and count exact matching title strings once for the distinct-title total.</p>
+            <dl class="stat-grid">
+              <div><dt>Original data rows</dt><dd>1</dd></div>
+              <div><dt>Title entries</dt><dd>106</dd></div>
+              <div><dt>Distinct title strings</dt><dd>89</dd></div>
+              <div><dt>Title strings repeated</dt><dd>14</dd></div>
+              <div><dt>Additional occurrences</dt><dd>17</dd></div>
+            </dl>
+            <p class="week3-note">These are counts of extracted text, not verified counts of programmes, episodes or homepage placements.</p>
+            <h4>Repeated title strings</h4>
+            <p>All 14 repeated strings in the original CSV, grouped by exact title text.</p>
+            <ul class="frequency-list" aria-label="Repeated title strings and occurrence counts"><li><span>Blue Planet III</span><span class="frequency-track"><span class="frequency-bar" style="width:100.0000%"></span></span><strong>3</strong></li>
+<li><span>Crá/Torment</span><span class="frequency-track"><span class="frequency-bar" style="width:100.0000%"></span></span><strong>3</strong></li>
+<li><span>This City Is Ours</span><span class="frequency-track"><span class="frequency-bar" style="width:100.0000%"></span></span><strong>3</strong></li>
+<li><span>Luther</span><span class="frequency-track"><span class="frequency-bar" style="width:66.6667%"></span></span><strong>2</strong></li>
+<li><span>MasterChef: The Professionals</span><span class="frequency-track"><span class="frequency-bar" style="width:66.6667%"></span></span><strong>2</strong></li>
+<li><span>Panorama</span><span class="frequency-track"><span class="frequency-bar" style="width:66.6667%"></span></span><strong>2</strong></li>
+<li><span>Return to Paradise</span><span class="frequency-track"><span class="frequency-bar" style="width:66.6667%"></span></span><strong>2</strong></li>
+<li><span>Rise of the Rockstar Chef</span><span class="frequency-track"><span class="frequency-bar" style="width:66.6667%"></span></span><strong>2</strong></li>
+<li><span>Storyville</span><span class="frequency-track"><span class="frequency-bar" style="width:66.6667%"></span></span><strong>2</strong></li>
+<li><span>The Northumbria Mysteries</span><span class="frequency-track"><span class="frequency-bar" style="width:66.6667%"></span></span><strong>2</strong></li>
+<li><span>The Split Up</span><span class="frequency-track"><span class="frequency-bar" style="width:66.6667%"></span></span><strong>2</strong></li>
+<li><span>The Traitors Ireland</span><span class="frequency-track"><span class="frequency-bar" style="width:66.6667%"></span></span><strong>2</strong></li>
+<li><span>Time</span><span class="frequency-track"><span class="frequency-bar" style="width:66.6667%"></span></span><strong>2</strong></li>
+<li><span>Vigil</span><span class="frequency-track"><span class="frequency-bar" style="width:66.6667%"></span></span><strong>2</strong></li></ul>
+            <p class="week3-note">Frequency here means occurrences in the exported data, not viewing figures or confirmed interface prominence.</p>
+          </section>
+          <section class="week3-analysis">
+            <h4>Evidence and limitations</h4>
+            <div class="evidence-grid">
+              <div><h5>Data granularity</h5><p>One CSV row contains 106 title entries; 89 strings remain after exact-text deduplication. The export does not establish a unique programme count.</p></div>
+              <div><h5>Repeated titles</h5><p>Programme identifiers and card positions are absent. Repetitions cannot be attributed confidently to different episodes, multiple placements or extraction overlap.</p></div>
+              <div><h5>Classification</h5><p>The heading “New &amp; Trending” appears in the title field, but the relationship between that heading and individual entries is not preserved.</p></div>
+              <div><h5>Interface context</h5><p>Card positions, images and visual hierarchy are not recorded in the CSV. Title frequency alone cannot establish prominence or audience behaviour.</p></div>
+            </div>
+          </section>
+          <section class="week3-analysis">
+            <h4>Proposed data structure for future research</h4>
+            <p>This is a proposed design, not the result of another scraping exercise.</p>
+            <div class="table-wrap"><table><thead><tr><th scope="col">Field</th><th scope="col">Purpose</th></tr></thead><tbody>
+            <tr><td>Programme title</td><td>Record displayed text</td></tr><tr><td>Programme ID / URL</td><td>Help identify and trace content</td></tr><tr><td>Section name</td><td>Preserve category context</td></tr><tr><td>Card position</td><td>Record interface placement</td></tr><tr><td>Date of capture</td><td>Document observation time</td></tr><tr><td>Screenshot</td><td>Preserve visual context for verification</td></tr>
+            </tbody></table></div>
+          </section>
         </article>
 
         <article class="project-card">
